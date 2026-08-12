@@ -30,14 +30,16 @@ export function InquiryPageClient({ lineId }: { lineId: string | null }) {
       {items.length === 0 ? (
         <EmptyState icon={MessageSquareText} title="詢價清單目前是空的" />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-          <div>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.5fr_1fr]">
+          <div className="min-w-0">
             {items.map((item) => (
               <InquiryItemRow key={`${item.productId}:${item.variantId ?? ""}`} item={item} />
             ))}
           </div>
 
-          <InquirySummaryPanel lineId={lineId} />
+          <div className="min-w-0">
+            <InquirySummaryPanel lineId={lineId} />
+          </div>
         </div>
       )}
     </Container>

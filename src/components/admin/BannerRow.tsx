@@ -105,7 +105,7 @@ export function BannerRow({
 
       {editing ? (
         <form onSubmit={handleSave} className="flex flex-1 flex-col gap-2">
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <Input name="title" defaultValue={banner.title ?? ""} placeholder="標題" />
             <Input name="subtitle" defaultValue={banner.subtitle ?? ""} placeholder="副標題" />
             <Input name="link_url" defaultValue={banner.link_url ?? ""} placeholder="連結網址" />

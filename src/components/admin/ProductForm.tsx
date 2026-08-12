@@ -66,7 +66,7 @@ export function ProductForm({
       )}
       {savedAt && <p className="rounded-md bg-success/10 px-3 py-2 text-sm text-success">已儲存</p>}
 
-      <section className="grid gap-4 sm:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label className="mb-1 block text-sm font-medium text-foreground">商品名稱 *</label>
           <Input
@@ -113,7 +113,7 @@ export function ProductForm({
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-4">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         <div>
           <label className="mb-1 block text-sm font-medium text-foreground">售價 *</label>
           <Input name="price" type="number" min={0} step="1" required defaultValue={product?.price} />

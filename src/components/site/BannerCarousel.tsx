@@ -7,13 +7,18 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import type { Banner } from "@/lib/types/product";
 
-const bannerFrameClass =
-  "relative aspect-[16/7] w-[85vw] shrink-0 snap-center overflow-hidden rounded-lg bg-surface-muted sm:w-[70vw] lg:w-full";
-
 export function BannerCarousel({ banners }: { banners: Banner[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   if (banners.length === 0) return null;
+
+  // A single banner has nothing to "peek" toward, so give it the full width
+  // instead of the narrower carousel-preview width (which otherwise looks
+  // off-center, stuck to the left with empty space on the right).
+  const bannerFrameClass =
+    banners.length === 1
+      ? "relative aspect-[16/7] w-full shrink-0 overflow-hidden rounded-lg bg-surface-muted"
+      : "relative aspect-[16/7] w-[85vw] shrink-0 snap-center overflow-hidden rounded-lg bg-surface-muted sm:w-[70vw] lg:w-full";
 
   function scrollByOne(direction: -1 | 1) {
     const el = scrollRef.current;

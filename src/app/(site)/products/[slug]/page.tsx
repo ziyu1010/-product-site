@@ -55,10 +55,12 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
 
   return (
     <Container className="py-6">
-      <div className="grid gap-8 lg:grid-cols-2">
-        <ProductGallery images={product.product_images} productName={product.name} />
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div className="min-w-0">
+          <ProductGallery images={product.product_images} productName={product.name} />
+        </div>
 
-        <div>
+        <div className="min-w-0">
           <div className="mb-2 flex flex-wrap gap-1.5">
             {product.is_new && <Badge variant="new">新品</Badge>}
             {product.is_hot && <Badge variant="hot">熱賣</Badge>}

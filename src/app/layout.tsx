@@ -43,6 +43,9 @@ export async function generateMetadata(): Promise<Metadata> {
       title: name,
       description,
     },
+    verification: {
+      google: "0Wq8aHfSKcb-luJWz7m2ehnEQE7-0o7hoEGlh_QSeiM",
+    },
   };
 }
 
